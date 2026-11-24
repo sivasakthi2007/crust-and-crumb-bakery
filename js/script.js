@@ -392,11 +392,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (formAlert) {
           formAlert.className = 'form-alert success';
-          formAlert.innerHTML = '<strong>Inquiry Sent Successfully!</strong> Our head barista will confirm your reservation / order via WhatsApp & Email shortly.';
+          formAlert.innerHTML = '<strong>[Demo Mode] Inquiry Validated!</strong> Form inputs passed validation successfully. Live email transmission will activate once connected to your backend service.';
           formAlert.style.display = 'flex';
         }
 
-        showToast('Table inquiry submitted successfully!');
+        showToast('Inquiry validated (Demo Mode)');
         
         // Auto scroll to alert
         formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

@@ -67,12 +67,11 @@ Tested thoroughly across standard viewport sizes with zero horizontal scrolling 
 
 ---
 
-## 📜 Official Student Verification Line
+## 📜 Student Project Attribution
 ```html
 <p class="apnoai-badge">
-  Crafted by <strong>Siva</strong> · ApnoAI Web Development Intern, October 2026 · 
-  <a href="https://apnoai.com" target="_blank" rel="noopener noreferrer">apnoai.com</a> · 
-  Verification: Track Evaluation in Progress
+  Crafted by <strong>Siva</strong> · ApnoAI Web Development Internship Student Project, October 2026 · 
+  <a href="https://apnoai.com" target="_blank" rel="noopener noreferrer">apnoai.com</a>
 </p>
 ```
 
