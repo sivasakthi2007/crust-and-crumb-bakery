@@ -72,9 +72,34 @@ Tested thoroughly across standard viewport sizes with zero horizontal scrolling 
 <p class="apnoai-badge">
   Crafted by <strong>Siva</strong> · ApnoAI Web Development Intern, October 2026 · 
   <a href="https://apnoai.com" target="_blank" rel="noopener noreferrer">apnoai.com</a> · 
-  Verify: <a href="https://apnoai.com/verify?id=APNO-WD-2026-CC88" target="_blank" rel="noopener noreferrer">apnoai.com/verify?id=APNO-WD-2026-CC88</a>
+  Verification: Track Evaluation in Progress
 </p>
 ```
+
+---
+
+## 🐙 Public GitHub Repository Setup
+To push this local repository to your public GitHub account:
+1. Create a new public repository on [GitHub](https://github.com/new) named `crust-and-crumb-bakery` (do not initialize with README or license since they already exist locally).
+2. Connect your local repository and push:
+```bash
+git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/crust-and-crumb-bakery.git
+git branch -M main
+git push -u origin main
+```
+*(If prompted for credentials, use a GitHub Personal Access Token or Git Credential Manager).*
+
+---
+
+## ⚡ Vercel Deployment Guide
+The project is already pre-configured for instant zero-configuration deployment on Vercel:
+```bash
+# Production deployment
+vercel --prod
+```
+- **Live Aliased Production URL:** https://ap2-gray.vercel.app
+- **Continuous Deployment:** Connecting your GitHub repository to Vercel will enable automatic previews and production deployments on every `git push`.
+
 
 ---
 

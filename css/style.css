@@ -1932,3 +1932,75 @@ ul, ol {
     font-size: 0.875rem;
   }
 }
+
+/* --------------------------------------------------------------------------
+   15. ACCESSIBILITY, TOUCH & MOBILE DRAWER ENHANCEMENTS
+   -------------------------------------------------------------------------- */
+.nav-mobile-header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-mobile-header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-light);
+    margin-bottom: 8px;
+  }
+  .nav-mobile-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+  }
+  .nav-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-main);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .nav-close-btn:hover {
+    color: var(--brand-primary);
+  }
+}
+
+.fictional-tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-alt);
+  border: 1px dashed var(--border-medium);
+  color: var(--text-muted);
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+@keyframes menuCardFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-card.filtered-in {
+  animation: menuCardFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+.gallery-item:focus-visible {
+  outline: 3px solid var(--brand-secondary);
+  outline-offset: 4px;
+}
+

@@ -2,6 +2,7 @@
  * CRUST & CRUMB ARTISAN BAKERY & CAFE — MAIN SCRIPT
  * ApnoAI Web Development Internship: Project First Client
  * Vanilla JavaScript (ES6+): Zero external dependencies
+ * Enhanced Accessibility, Keyboard Navigation, and Responsive Interactions
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -17,49 +18,80 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('theme');
   const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   
+  const applyTheme = (theme) => {
+    htmlElement.setAttribute('data-theme', theme);
+    if (themeToggle) {
+      const isDark = theme === 'dark';
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      themeToggle.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+  };
+
   if (savedTheme) {
-    htmlElement.setAttribute('data-theme', savedTheme);
+    applyTheme(savedTheme);
   } else if (systemPrefersDark) {
-    htmlElement.setAttribute('data-theme', 'dark');
+    applyTheme('dark');
   } else {
-    htmlElement.setAttribute('data-theme', 'light');
+    applyTheme('light');
   }
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
       const currentTheme = htmlElement.getAttribute('data-theme');
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlElement.setAttribute('data-theme', newTheme);
+      applyTheme(newTheme);
       localStorage.setItem('theme', newTheme);
       showToast(`Switched to ${newTheme} mode`);
     });
   }
 
   /* --------------------------------------------------------------------------
-     2. MOBILE NAVIGATION DRAWER
+     2. MOBILE NAVIGATION DRAWER & ACCESSIBLE TOGGLE
      -------------------------------------------------------------------------- */
   const navToggle = document.getElementById('nav-toggle');
+  const navClose = document.getElementById('nav-close');
   const navMenu = document.getElementById('nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
 
+  const closeMobileMenu = () => {
+    if (navMenu && navMenu.classList.contains('open')) {
+      navMenu.classList.remove('open');
+      if (navToggle) {
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
+      document.body.style.overflow = '';
+    }
+  };
+
+  const openMobileMenu = () => {
+    if (navMenu && navToggle) {
+      navMenu.classList.add('open');
+      navToggle.classList.add('open');
+      navToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      if (navClose) navClose.focus();
+    }
+  };
+
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('open');
-      navToggle.classList.toggle('open', isOpen);
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      const isOpen = navMenu.classList.contains('open');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     });
+
+    if (navClose) {
+      navClose.addEventListener('click', closeMobileMenu);
+    }
 
     // Close menu when clicking any nav link
     navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        if (navMenu.classList.contains('open')) {
-          navMenu.classList.remove('open');
-          navToggle.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        }
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
 
     // Close menu when clicking outside
@@ -67,10 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (navMenu.classList.contains('open') && 
           !navMenu.contains(e.target) && 
           !navToggle.contains(e.target)) {
-        navMenu.classList.remove('open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        closeMobileMenu();
+      }
+    });
+
+    // Close mobile menu on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        closeMobileMenu();
       }
     });
   }
@@ -107,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     4. MENU CATEGORY FILTERING
+     4. MENU CATEGORY FILTERING WITH ACCESSIBILITY & ANIMATION
      -------------------------------------------------------------------------- */
   const menuFilterBtns = document.querySelectorAll('.menu-filter-btn');
   const menuCards = document.querySelectorAll('.menu-card');
@@ -115,9 +151,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (menuFilterBtns.length && menuCards.length) {
     menuFilterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        // Toggle active button state
-        menuFilterBtns.forEach(b => b.classList.remove('active'));
+        // Toggle active button state and ARIA attribute
+        menuFilterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
 
         const category = btn.getAttribute('data-filter');
 
@@ -125,6 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const cardCategory = card.getAttribute('data-category');
           if (category === 'all' || cardCategory === category) {
             card.style.display = 'flex';
+            card.classList.remove('filtered-in');
+            // Trigger reflow for animation restart
+            void card.offsetWidth;
+            card.classList.add('filtered-in');
           } else {
             card.style.display = 'none';
           }
@@ -134,33 +178,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     5. GALLERY LIGHTBOX MODAL
+     5. GALLERY LIGHTBOX MODAL WITH KEYBOARD FOCUS TRAP
      -------------------------------------------------------------------------- */
   const galleryItems = document.querySelectorAll('.gallery-item');
   const lightboxModal = document.getElementById('lightbox-modal');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxClose = document.getElementById('lightbox-close');
+  let lastFocusedElement = null;
+
+  const openLightbox = (item) => {
+    lastFocusedElement = item;
+    const img = item.querySelector('img');
+    const title = item.querySelector('.gallery-item-title')?.textContent || '';
+    const cat = item.querySelector('.gallery-item-cat')?.textContent || '';
+
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = `${title} (${cat})`;
+    lightboxModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (lightboxClose) lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    lightboxModal.classList.remove('active');
+    document.body.style.overflow = '';
+    if (lastFocusedElement) {
+      lastFocusedElement.focus();
+    }
+  };
 
   if (galleryItems.length && lightboxModal && lightboxImg && lightboxCaption && lightboxClose) {
     galleryItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const img = item.querySelector('img');
-        const title = item.querySelector('.gallery-item-title')?.textContent || '';
-        const cat = item.querySelector('.gallery-item-cat')?.textContent || '';
+      // Click to open
+      item.addEventListener('click', () => openLightbox(item));
 
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = `${title} (${cat})`;
-        lightboxModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+      // Keyboard (Enter or Space) to open
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(item);
+        }
       });
     });
-
-    const closeLightbox = () => {
-      lightboxModal.classList.remove('active');
-      document.body.style.overflow = '';
-    };
 
     lightboxClose.addEventListener('click', closeLightbox);
 
@@ -355,6 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
         showToast('Please enter a valid email address.');
+        if (emailInput) emailInput.focus();
         return;
       }
 
@@ -401,7 +463,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (contactSection) {
         contactSection.scrollIntoView({ behavior: 'smooth' });
-        if (messageBox) messageBox.focus();
+        setTimeout(() => {
+          if (messageBox) messageBox.focus();
+        }, 400);
       }
     });
   });
@@ -414,12 +478,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) {
       container = document.createElement('div');
       container.className = 'toast-container';
+      container.setAttribute('role', 'status');
+      container.setAttribute('aria-live', 'polite');
       document.body.appendChild(container);
     }
 
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span>✓</span> <div>${message}</div>`;
+    toast.innerHTML = `<span aria-hidden="true">✓</span> <div>${message}</div>`;
     container.appendChild(toast);
 
     setTimeout(() => {

@@ -14,21 +14,21 @@
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://crustandcrumb.vercel.app/">
+  <meta property="og:url" content="https://ap2-gray.vercel.app/">
   <meta property="og:title" content="Crust &amp; Crumb — Artisan Sourdough Bakery &amp; Specialty Coffee">
   <meta property="og:description" content="Naturally leavened sourdough, flaky cultured butter pastries, and single-origin specialty coffee roasted to perfection.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=75">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:title" content="Crust &amp; Crumb — Artisan Sourdough Bakery &amp; Specialty Coffee">
   <meta property="twitter:description" content="Naturally leavened sourdough, flaky cultured butter pastries, and single-origin specialty coffee roasted to perfection.">
-  <meta property="twitter:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80">
+  <meta property="twitter:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=75">
 
   <!-- Favicon (Inline SVG Wheat & Loaf Icon) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239c4221'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z'/></svg>">
 
-  <!-- Google Fonts: Playfair Display & Outfit -->
+  <!-- Google Fonts Preconnect & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -53,7 +53,6 @@
       <!-- Brand Logo -->
       <a href="#hero" class="brand-logo" aria-label="Crust and Crumb Bakery Home">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <!-- Stylized Wheat Stalk & Loaf -->
           <path d="M12 2C11.5 2 11 2.5 11 3V6.2C10.1 5.5 8.9 5 7.5 5C5 5 3 7 3 9.5C3 11.2 4 12.6 5.5 13.3V21C5.5 21.6 6 22 6.5 22H17.5C18 22 18.5 21.6 18.5 21V13.3C20 12.6 21 11.2 21 9.5C21 7 19 5 16.5 5C15.1 5 13.9 5.5 13 6.2V3C13 2.5 12.5 2 12 2ZM7.5 7C8.9 7 10 8.1 10 9.5C10 10.9 8.9 12 7.5 12C6.1 12 5 10.9 5 9.5C5 8.1 6.1 7 7.5 7ZM16.5 7C17.9 7 19 8.1 19 9.5C19 10.9 17.9 12 16.5 12C15.1 12 14 10.9 14 9.5C14 8.1 15.1 7 16.5 7ZM7.5 14H16.5V20H7.5V14Z"/>
         </svg>
         <div class="brand-text">
@@ -63,19 +62,25 @@
       </a>
 
       <!-- Desktop & Mobile Navigation Links -->
-      <ul class="nav-menu" id="nav-menu" role="menubar">
-        <li role="none"><a href="#about" class="nav-link" role="menuitem">Our Craft</a></li>
-        <li role="none"><a href="#menu" class="nav-link" role="menuitem">Menu</a></li>
-        <li role="none"><a href="#gallery" class="nav-link" role="menuitem">Gallery</a></li>
-        <li role="none"><a href="#reviews" class="nav-link" role="menuitem">Praise</a></li>
-        <li role="none"><a href="#hours" class="nav-link" role="menuitem">Hours &amp; Location</a></li>
-        <li role="none"><a href="#contact" class="nav-link" role="menuitem">Reserve / Inquire</a></li>
-      </ul>
+      <div class="nav-menu-wrapper" id="nav-menu-wrapper">
+        <ul class="nav-menu" id="nav-menu" role="menubar">
+          <li class="nav-mobile-header" role="none">
+            <span class="nav-mobile-title">Menu Navigation</span>
+            <button id="nav-close" class="nav-close-btn" type="button" aria-label="Close navigation menu">&times;</button>
+          </li>
+          <li role="none"><a href="#about" class="nav-link" role="menuitem">Our Craft</a></li>
+          <li role="none"><a href="#menu" class="nav-link" role="menuitem">Menu</a></li>
+          <li role="none"><a href="#gallery" class="nav-link" role="menuitem">Gallery</a></li>
+          <li role="none"><a href="#reviews" class="nav-link" role="menuitem">Praise</a></li>
+          <li role="none"><a href="#hours" class="nav-link" role="menuitem">Hours &amp; Location</a></li>
+          <li role="none"><a href="#contact" class="nav-link" role="menuitem">Reserve / Inquire</a></li>
+        </ul>
+      </div>
 
       <!-- Nav Action Controls -->
       <div class="nav-actions">
         <!-- Theme Toggle Button -->
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light color theme" title="Toggle Theme">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle color theme">
           <!-- Moon Icon (for Light Mode) -->
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -98,7 +103,7 @@
         <a href="#contact" class="btn btn-primary btn-small nav-cta-btn">Book a Table</a>
 
         <!-- Mobile Hamburger Toggle -->
-        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
           <div class="hamburger">
             <span></span>
             <span></span>
@@ -161,11 +166,12 @@
 
         <div class="hero-visual">
           <div class="hero-image-wrapper">
-            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80" 
-                 alt="Freshly baked artisan sourdough loaves on rustic baker wooden board" 
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=75" 
+                 alt="Freshly baked artisan sourdough loaves on rustic wooden baker table" 
                  width="600" 
                  height="480"
-                 loading="eager">
+                 fetchpriority="high"
+                 decoding="async">
           </div>
 
           <div class="hero-floating-card">
@@ -202,17 +208,19 @@
           
           <div class="about-images-stack">
             <img class="about-img-main" 
-                 src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&w=800&q=80" 
+                 src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&w=600&q=75" 
                  alt="Artisan baker dusting organic flour over sourdough loaf before baking" 
                  width="500" 
                  height="420"
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async">
             <img class="about-img-sub" 
-                 src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" 
+                 src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=75" 
                  alt="Flaky golden brown French croissants freshly baked out of oven" 
                  width="320" 
                  height="250"
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async">
           </div>
 
           <div class="about-content">
@@ -281,22 +289,25 @@
 
         <!-- Category Filter Tabs -->
         <div class="filter-tabs" role="tablist" aria-label="Menu category filters">
-          <button class="filter-btn menu-filter-btn active" data-filter="all" role="tab" aria-selected="true">All Items</button>
-          <button class="filter-btn menu-filter-btn" data-filter="breads" role="tab" aria-selected="false">Sourdough Breads</button>
-          <button class="filter-btn menu-filter-btn" data-filter="pastries" role="tab" aria-selected="false">Viennoiserie &amp; Pastry</button>
-          <button class="filter-btn menu-filter-btn" data-filter="coffee" role="tab" aria-selected="false">Specialty Brews</button>
-          <button class="filter-btn menu-filter-btn" data-filter="brunch" role="tab" aria-selected="false">Cafe Brunch</button>
+          <button class="filter-btn menu-filter-btn active" data-filter="all" role="tab" aria-selected="true" id="tab-all">All Items</button>
+          <button class="filter-btn menu-filter-btn" data-filter="breads" role="tab" aria-selected="false" id="tab-breads">Sourdough Breads</button>
+          <button class="filter-btn menu-filter-btn" data-filter="pastries" role="tab" aria-selected="false" id="tab-pastries">Viennoiserie &amp; Pastry</button>
+          <button class="filter-btn menu-filter-btn" data-filter="coffee" role="tab" aria-selected="false" id="tab-coffee">Specialty Brews</button>
+          <button class="filter-btn menu-filter-btn" data-filter="brunch" role="tab" aria-selected="false" id="tab-brunch">Cafe Brunch</button>
         </div>
 
         <!-- Menu Cards Grid -->
-        <div class="menu-grid">
+        <div class="menu-grid" id="menu-grid" role="region" aria-live="polite">
           
           <!-- Product Card 1 -->
           <article class="menu-card" data-category="breads">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=500&q=75" 
                    alt="Wild Country Sourdough Loaf with deep caramelized blistered crust" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge organic">Signature Loaf</span>
             </div>
             <div class="menu-card-body">
@@ -317,9 +328,12 @@
           <!-- Product Card 2 -->
           <article class="menu-card" data-category="pastries">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=75" 
                    alt="Traditional French butter croissant with flaky golden honeycomb layers" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">Bestseller</span>
             </div>
             <div class="menu-card-body">
@@ -340,9 +354,12 @@
           <!-- Product Card 3 -->
           <article class="menu-card" data-category="pastries">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=500&q=75" 
                    alt="Pistachio Raspberry Cruffin dusted with powdered sugar" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">Chef's Special</span>
             </div>
             <div class="menu-card-body">
@@ -363,9 +380,12 @@
           <!-- Product Card 4 -->
           <article class="menu-card" data-category="breads">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1615865417491-9941019fbc00?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1615865417491-9941019fbc00?auto=format&fit=crop&w=500&q=75" 
                    alt="Rosemary and sea salt focaccia with olive oil dimples" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge organic">Warm Daily</span>
             </div>
             <div class="menu-card-body">
@@ -386,9 +406,12 @@
           <!-- Product Card 5 -->
           <article class="menu-card" data-category="coffee">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=500&q=75" 
                    alt="Cold brew coffee in a crystal glass with a clear ice sphere" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">18-Hour Brew</span>
             </div>
             <div class="menu-card-body">
@@ -409,9 +432,12 @@
           <!-- Product Card 6 -->
           <article class="menu-card" data-category="coffee">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=75" 
                    alt="Specialty latte with intricate rosetta latte art" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">Barista Choice</span>
             </div>
             <div class="menu-card-body">
@@ -432,9 +458,12 @@
           <!-- Product Card 7 -->
           <article class="menu-card" data-category="brunch">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=500&q=75" 
                    alt="Sourdough avocado tartine topped with organic poached eggs and microgreens" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">All-Day Brunch</span>
             </div>
             <div class="menu-card-body">
@@ -455,9 +484,12 @@
           <!-- Product Card 8 -->
           <article class="menu-card" data-category="pastries">
             <div class="menu-card-img">
-              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" 
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=75" 
                    alt="Pain au chocolat with rich dark Belgian chocolate batons" 
-                   loading="lazy" width="300" height="200">
+                   loading="lazy" 
+                   decoding="async" 
+                   width="300" 
+                   height="200">
               <span class="menu-badge">Parisian Classic</span>
             </div>
             <div class="menu-card-body">
@@ -494,12 +526,15 @@
           </p>
         </div>
 
-        <div class="gallery-grid">
+        <div class="gallery-grid" role="region" aria-label="Bakery photo gallery">
           
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Scoring Country Sourdough">
-            <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: Scoring Country Sourdough">
+            <img src="https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=600&q=75" 
                  alt="Artisan baker hand scoring intricate wheat pattern on proofed dough" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -509,10 +544,13 @@
             </div>
           </div>
 
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: French Viennoiserie Display">
-            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: French Viennoiserie Display">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=75" 
                  alt="Freshly baked golden pastries displayed in bakery cabinet" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -522,10 +560,13 @@
             </div>
           </div>
 
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Manual Lever Espresso Machine">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: Manual Lever Espresso Machine">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=75" 
                  alt="Barista brewing espresso on commercial coffee machine" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -535,10 +576,13 @@
             </div>
           </div>
 
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Sunlit Bakery Seating">
-            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: Sunlit Bakery Seating">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=75" 
                  alt="Sunlit aesthetic cafe seating with wooden furniture and warm ambiance" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -548,10 +592,13 @@
             </div>
           </div>
 
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Sourdough Bread Loaves Array">
-            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: Sourdough Bread Loaves Array">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=75" 
                  alt="Assortment of freshly baked sourdough loaves on wooden rack" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -561,10 +608,13 @@
             </div>
           </div>
 
-          <div class="gallery-item" tabindex="0" role="button" aria-label="View photo: Barista Pouring Rosetta Latte Art">
-            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" 
+          <div class="gallery-item" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View photo: Barista Pouring Rosetta Latte Art">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=75" 
                  alt="Cup of hot flat white coffee with exquisite foam design" 
-                 loading="lazy">
+                 loading="lazy"
+                 decoding="async"
+                 width="400"
+                 height="270">
             <div class="gallery-overlay">
               <div class="gallery-zoom-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -582,7 +632,7 @@
     <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Preview">
       <div class="lightbox-content">
-        <button id="lightbox-close" class="lightbox-close" aria-label="Close image preview">&times;</button>
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
         <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged bakery showcase image">
         <div id="lightbox-caption" class="lightbox-caption"></div>
       </div>
@@ -600,8 +650,8 @@
           <p class="section-subtitle">
             What our morning early-birds, weekend brunchers, and coffee connoisseurs have to say.
           </p>
-          <div class="fictional-notice">
-            ℹ️ <em>Fictional sample customer reviews crafted for ApnoAI portfolio evaluation.</em>
+          <div class="fictional-notice" role="note">
+            ℹ️ <strong>Demonstration Notice:</strong> <em>Fictional sample customer reviews crafted strictly for ApnoAI portfolio evaluation.</em>
           </div>
         </div>
 
@@ -616,7 +666,7 @@
               <div class="author-avatar" aria-hidden="true">AR</div>
               <div class="author-info">
                 <h4>Ananya Roy</h4>
-                <span>Food Stylist &amp; Regular Guest</span>
+                <span>Food Stylist &amp; Regular Guest <small>(Sample Review)</small></span>
               </div>
             </div>
           </div>
@@ -630,7 +680,7 @@
               <div class="author-avatar" aria-hidden="true">RK</div>
               <div class="author-info">
                 <h4>Rohan Kulkarni</h4>
-                <span>Software Architect &amp; Coffee Lover</span>
+                <span>Software Architect &amp; Coffee Lover <small>(Sample Review)</small></span>
               </div>
             </div>
           </div>
@@ -644,7 +694,7 @@
               <div class="author-avatar" aria-hidden="true">MD</div>
               <div class="author-info">
                 <h4>Meera &amp; Dev Deshmukh</h4>
-                <span>Catering Clients, Koregaon Park</span>
+                <span>Catering Clients, Koregaon Park <small>(Sample Review)</small></span>
               </div>
             </div>
           </div>
@@ -666,6 +716,9 @@
           <p class="section-subtitle">
             Walk-ins are always welcomed. Drop in for hot morning bread or pre-order to ensure your loaf is reserved.
           </p>
+          <div class="fictional-notice" role="note" style="margin-top:10px;">
+            📍 <em>Note: Address, operating hours, and location markers are simulated demonstration data for portfolio display.</em>
+          </div>
         </div>
 
         <div class="location-grid">
@@ -729,14 +782,14 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
                 </div>
                 <div class="location-text">
-                  <h4>Address (Fictional Sample)</h4>
+                  <h4>Address <span class="fictional-tag">Fictional Sample</span></h4>
                   <p>14 Baker's Lane, Lane 7, Koregaon Park,<br>Pune, Maharashtra 411001, India</p>
                 </div>
               </div>
 
               <div class="location-item">
                 <div class="location-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
                 </div>
                 <div class="location-text">
                   <h4>Parking &amp; Accessibility</h4>
@@ -790,9 +843,9 @@
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 </div>
                 <div class="quick-card-text">
-                  <h4>Instant WhatsApp Orders</h4>
+                  <h4>Instant WhatsApp Orders <span class="fictional-tag">Sample</span></h4>
                   <a href="https://wa.me/919876543210?text=Hello%20Crust%20%26%20Crumb%20Team%2C%20I%20would%20like%20to%20place%20an%20order" target="_blank" rel="noopener noreferrer">
-                    +91 98765 43210 (Sample) &rarr;
+                    +91 98765 43210 &rarr;
                   </a>
                 </div>
               </div>
@@ -803,7 +856,7 @@
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 </div>
                 <div class="quick-card-text">
-                  <h4>Direct Front Desk</h4>
+                  <h4>Direct Front Desk <span class="fictional-tag">Sample</span></h4>
                   <a href="tel:+919876543210">+91 98765 43210 (Click to call)</a>
                 </div>
               </div>
@@ -814,7 +867,7 @@
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 </div>
                 <div class="quick-card-text">
-                  <h4>Email Inquiries &amp; Events</h4>
+                  <h4>Email Inquiries <span class="fictional-tag">Sample</span></h4>
                   <a href="mailto:hello@crustandcrumb-demo.com">hello@crustandcrumb-demo.com</a>
                 </div>
               </div>
@@ -829,7 +882,7 @@
           <!-- Right: Interactive Validated Booking Form -->
           <div class="form-card">
             
-            <div id="form-alert" class="form-alert" role="alert"></div>
+            <div id="form-alert" class="form-alert" role="status" aria-live="polite"></div>
 
             <form id="booking-form" novalidate>
               
@@ -837,15 +890,15 @@
                 <!-- Name -->
                 <div class="form-group" id="group-name">
                   <label for="user-name" class="form-label">Full Name <span class="req">*</span></label>
-                  <input type="text" id="user-name" class="form-input" placeholder="e.g. Priyanshu Sharma" required aria-required="true">
-                  <span class="error-message">Please enter your full name (minimum 2 characters).</span>
+                  <input type="text" id="user-name" class="form-input" placeholder="e.g. Priyanshu Sharma" required aria-required="true" aria-describedby="err-name">
+                  <span class="error-message" id="err-name" role="alert">Please enter your full name (minimum 2 characters).</span>
                 </div>
 
                 <!-- Email -->
                 <div class="form-group" id="group-email">
                   <label for="user-email" class="form-label">Email Address <span class="req">*</span></label>
-                  <input type="email" id="user-email" class="form-input" placeholder="name@domain.com" required aria-required="true">
-                  <span class="error-message">Please enter a valid email address.</span>
+                  <input type="email" id="user-email" class="form-input" placeholder="name@domain.com" required aria-required="true" aria-describedby="err-email">
+                  <span class="error-message" id="err-email" role="alert">Please enter a valid email address.</span>
                 </div>
               </div>
 
@@ -853,14 +906,14 @@
                 <!-- Phone -->
                 <div class="form-group" id="group-phone">
                   <label for="user-phone" class="form-label">Phone Number <span class="req">*</span></label>
-                  <input type="tel" id="user-phone" class="form-input" placeholder="+91 98765 00000" required aria-required="true">
-                  <span class="error-message">Please enter a valid phone number.</span>
+                  <input type="tel" id="user-phone" class="form-input" placeholder="+91 98765 00000" required aria-required="true" aria-describedby="err-phone">
+                  <span class="error-message" id="err-phone" role="alert">Please enter a valid phone number (minimum 8 digits).</span>
                 </div>
 
                 <!-- Inquiry Type -->
                 <div class="form-group" id="group-inquiry">
                   <label for="inquiry-type" class="form-label">Inquiry Purpose <span class="req">*</span></label>
-                  <select id="inquiry-type" class="form-select" required aria-required="true">
+                  <select id="inquiry-type" class="form-select" required aria-required="true" aria-describedby="err-inquiry">
                     <option value="" disabled selected>Select an option...</option>
                     <option value="table">Table Reservation (Brunch / Coffee)</option>
                     <option value="preorder">Pre-Order Sourdough / Pastries</option>
@@ -868,7 +921,7 @@
                     <option value="wholesale">Wholesale / Cafe Supply</option>
                     <option value="other">General Question</option>
                   </select>
-                  <span class="error-message">Please select the purpose of inquiry.</span>
+                  <span class="error-message" id="err-inquiry" role="alert">Please select the purpose of inquiry.</span>
                 </div>
               </div>
 
@@ -876,8 +929,8 @@
                 <!-- Preferred Date -->
                 <div class="form-group" id="group-date">
                   <label for="booking-date" class="form-label">Preferred Date <span class="req">*</span></label>
-                  <input type="date" id="booking-date" class="form-input" required aria-required="true">
-                  <span class="error-message">Please select a preferred date.</span>
+                  <input type="date" id="booking-date" class="form-input" required aria-required="true" aria-describedby="err-date">
+                  <span class="error-message" id="err-date" role="alert">Please select a preferred date.</span>
                 </div>
 
                 <!-- Number of Guests / Quantity -->
@@ -896,8 +949,8 @@
               <!-- Message -->
               <div class="form-group" id="group-message">
                 <label for="user-message" class="form-label">Notes &amp; Dietary Requests <span class="req">*</span></label>
-                <textarea id="user-message" class="form-textarea" placeholder="Let us know preferred seating time, dietary allergies, or specific bread items to reserve..." required aria-required="true"></textarea>
-                <span class="error-message">Please leave a brief note (minimum 5 characters).</span>
+                <textarea id="user-message" class="form-textarea" placeholder="Let us know preferred seating time, dietary allergies, or specific bread items to reserve..." required aria-required="true" aria-describedby="err-message"></textarea>
+                <span class="error-message" id="err-message" role="alert">Please leave a brief note (minimum 5 characters).</span>
               </div>
 
               <button type="submit" class="btn btn-primary btn-full">
@@ -936,13 +989,13 @@
             Pune’s dedicated natural sourdough bakehouse and specialty brew bar. Fermented slow, baked hot, and served with heart since 2018.
           </p>
           <div class="social-links" aria-label="Social media links">
-            <a href="https://instagram.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://instagram.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
             </a>
-            <a href="https://facebook.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href="https://facebook.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Facebook Page">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
             </a>
-            <a href="https://twitter.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter">
+            <a href="https://twitter.com" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X Profile">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
             </a>
           </div>
@@ -969,7 +1022,7 @@
             <li><span>Croissant Pull: 8:30 AM</span></li>
             <li><span>Afternoon Focaccia: 1:00 PM</span></li>
             <li><span>Evening Baguettes: 5:00 PM</span></li>
-            <li><a href="tel:+919876543210" style="color:var(--brand-accent);margin-top:8px;display:inline-block;">Call: +91 98765 43210</a></li>
+            <li><a href="tel:+919876543210" style="color:var(--brand-accent);margin-top:8px;display:inline-block;">Call: +91 98765 43210 (Sample)</a></li>
           </ul>
         </div>
 
@@ -993,17 +1046,17 @@
       <div class="footer-bottom">
         <p>© 2026 Crust &amp; Crumb Artisan Bakery · 14 Baker's Lane, Koregaon Park, Pune 411001 · All Rights Reserved.</p>
         
-        <!-- Official ApnoAI Student Branding Line -->
+        <!-- Official ApnoAI Student Branding Line (Without unverified fake IDs) -->
         <div style="margin-top:14px;">
           <p class="apnoai-badge">
             Crafted by <strong>Siva</strong> · ApnoAI Web Development Intern, October 2026 · 
             <a href="https://apnoai.com" target="_blank" rel="noopener noreferrer">apnoai.com</a> · 
-            Verify: <a href="https://apnoai.com/verify?id=APNO-WD-2026-CC88" target="_blank" rel="noopener noreferrer">apnoai.com/verify?id=APNO-WD-2026-CC88</a>
+            Verification: Track Evaluation in Progress
           </p>
         </div>
 
         <p class="fictional-disclaimer">
-          ⚠️ <em>Disclaimer: Crust &amp; Crumb is a fictional sample business created strictly for the ApnoAI Web Development Track "Project First Client" internship evaluation. Contact numbers and addresses are simulated demonstration data.</em>
+          ⚠️ <em>Disclaimer: Crust &amp; Crumb is a fictional business project created strictly for the ApnoAI Web Development Track "Project First Client" internship evaluation. Contact numbers, addresses, and customer testimonials are simulated sample data for portfolio demonstration.</em>
         </p>
       </div>
 
@@ -1015,8 +1068,8 @@
      class="whatsapp-float" 
      target="_blank" 
      rel="noopener noreferrer" 
-     title="Chat with Head Barista on WhatsApp"
-     aria-label="Chat with Head Barista on WhatsApp">
+     title="Chat with Head Barista on WhatsApp (Demonstration Link)"
+     aria-label="Chat with Head Barista on WhatsApp (Demonstration Link)">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
