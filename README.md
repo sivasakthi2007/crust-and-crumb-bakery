@@ -14,8 +14,8 @@
 ---
 
 ## 🚀 Live Demo & Deployment
-- **Live Vercel URL:** [Deploying via Vercel CLI]
-- **GitHub Repository:** [Prepared for Git/GitHub Push]
+- **Live Vercel URL:** [https://ap2-gray.vercel.app](https://ap2-gray.vercel.app)
+- **GitHub Repository:** [https://github.com/sivasakthi2007/crust-and-crumb-bakery](https://github.com/sivasakthi2007/crust-and-crumb-bakery)
 
 ---
 
@@ -77,16 +77,13 @@ Tested thoroughly across standard viewport sizes with zero horizontal scrolling 
 
 ---
 
-## 🐙 Public GitHub Repository Setup
-To push this local repository to your public GitHub account:
-1. Create a new public repository on [GitHub](https://github.com/new) named `crust-and-crumb-bakery` (do not initialize with README or license since they already exist locally).
-2. Connect your local repository and push:
+## 🐙 Public GitHub Repository
+The repository is published on GitHub:
 ```bash
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/crust-and-crumb-bakery.git
+git remote add origin https://github.com/sivasakthi2007/crust-and-crumb-bakery.git
 git branch -M main
 git push -u origin main
 ```
-*(If prompted for credentials, use a GitHub Personal Access Token or Git Credential Manager).*
 
 ---
 
